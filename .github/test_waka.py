@@ -1,6 +1,9 @@
+import io
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
 
-from waka import END, START, report, update
+from waka import END, START, fetch, report, update
 
 
 def week():
@@ -36,3 +39,21 @@ class WeeklyReportTest(unittest.TestCase):
         summary["data"].pop()
         with self.assertRaises(ValueError):
             report(summary)
+
+    @patch("waka.sleep")
+    @patch("waka.urlopen")
+    def test_retry_transient_errors(self, open_url, sleep):
+        open_url.side_effect = [
+            TimeoutError(),
+            HTTPError("url", 502, "Bad Gateway", {}, None),
+            io.BytesIO(b'{"data": []}'),
+        ]
+        self.assertEqual(fetch("test"), {"data": []})
+        self.assertEqual(sleep.call_count, 2)
+
+    @patch("waka.urlopen")
+    def test_fail_immediately_on_rejected_token(self, open_url):
+        open_url.side_effect = HTTPError("url", 403, "Forbidden", {}, None)
+        with self.assertRaises(HTTPError):
+            fetch("test")
+        self.assertEqual(open_url.call_count, 1)
