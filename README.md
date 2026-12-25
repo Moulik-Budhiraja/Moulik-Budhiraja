@@ -10,13 +10,13 @@
 
 ```txt
 2026-12-18 to 2026-12-24
-Total Time: 48 hrs 42 mins
+Total Time: 65 hrs 39 mins
 
-Other         41 hrs 37 mins        █████████████████████░░░░   85.47 %
-JavaScript    1 hr 54 mins          █░░░░░░░░░░░░░░░░░░░░░░░░    3.93 %
-Markdown      1 hr 52 mins          █░░░░░░░░░░░░░░░░░░░░░░░░    3.86 %
-Text          1 hr 39 mins          ▓░░░░░░░░░░░░░░░░░░░░░░░░    3.40 %
-Go            47 mins               ▒░░░░░░░░░░░░░░░░░░░░░░░░    1.64 %
+Other         48 hrs 55 mins        ██████████████████▓░░░░░░   74.50 %
+Swift         6 hrs 41 mins         ██▒░░░░░░░░░░░░░░░░░░░░░░   10.20 %
+Markdown      3 hrs 30 mins         █░░░░░░░░░░░░░░░░░░░░░░░░    5.34 %
+TypeScript    2 hrs 15 mins         ▓░░░░░░░░░░░░░░░░░░░░░░░░    3.44 %
+JavaScript    1 hr 25 mins          ▒░░░░░░░░░░░░░░░░░░░░░░░░    2.16 %
 ```
 
 <!--END_SECTION:waka-->
