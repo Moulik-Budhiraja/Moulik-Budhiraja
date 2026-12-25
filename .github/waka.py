@@ -38,7 +38,7 @@ def report(summary):
     if abs(sum(languages.values()) - total) > 1:
         raise ValueError("Language times do not match the WakaTime total")
 
-    lines = [f"{dates[0]} to {dates[-1]}", f"Total Time: {duration(total)}"]
+    lines = [f"Total Time: {duration(total)}"]
     if total:
         lines.append("")
         for name, seconds in languages.most_common(5):

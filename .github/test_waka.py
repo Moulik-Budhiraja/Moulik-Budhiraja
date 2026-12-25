@@ -22,13 +22,13 @@ class WeeklyReportTest(unittest.TestCase):
         summary["data"][-1]["languages"] = [{"name": "Other", "total_seconds": 3600}]
         summary["cumulative_total"]["seconds"] = 7200
         result = report(summary)
-        self.assertIn("2026-12-18 to 2026-12-24", result)
-        self.assertIn("Total Time: 2 hrs", result)
+        self.assertEqual(result.splitlines()[0], "Total Time: 2 hrs")
         self.assertRegex(result, r"Other +1 hr +.*50\.00 %")
-        self.assertEqual(len(result.splitlines()), 8)
+        self.assertEqual(len(result.splitlines()), 7)
 
     def test_empty_week_and_repeat_update(self):
         result = update(f"intro{START}old{END}footer", week())
+        self.assertEqual(report(week()), "Total Time: 0 mins")
         self.assertIn("Total Time: 0 mins", result)
         self.assertTrue(result.startswith("intro"))
         self.assertTrue(result.endswith("footer"))

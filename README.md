@@ -9,7 +9,6 @@
 <!--START_SECTION:waka-->
 
 ```txt
-2026-12-18 to 2026-12-24
 Total Time: 65 hrs 39 mins
 
 Other         48 hrs 55 mins        ██████████████████▓░░░░░░   74.50 %
