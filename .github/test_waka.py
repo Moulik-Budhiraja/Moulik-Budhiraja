@@ -1,0 +1,38 @@
+import unittest
+
+from waka import END, START, report, update
+
+
+def week():
+    return {
+        "data": [{"range": {"date": f"2026-12-{day}"}, "languages": []} for day in range(18, 25)],
+        "cumulative_total": {"seconds": 0},
+    }
+
+
+class WeeklyReportTest(unittest.TestCase):
+    def test_other_today_and_languages_below_top_five_count_toward_total(self):
+        summary = week()
+        summary["data"][0]["languages"] = [
+            {"name": name, "total_seconds": 600} for name in "ABCDEF"
+        ]
+        summary["data"][-1]["languages"] = [{"name": "Other", "total_seconds": 3600}]
+        summary["cumulative_total"]["seconds"] = 7200
+        result = report(summary)
+        self.assertIn("2026-12-18 to 2026-12-24", result)
+        self.assertIn("Total Time: 2 hrs", result)
+        self.assertRegex(result, r"Other +1 hr +.*50\.00 %")
+        self.assertEqual(len(result.splitlines()), 8)
+
+    def test_empty_week_and_repeat_update(self):
+        result = update(f"intro{START}old{END}footer", week())
+        self.assertIn("Total Time: 0 mins", result)
+        self.assertTrue(result.startswith("intro"))
+        self.assertTrue(result.endswith("footer"))
+        self.assertEqual(result, update(result, week()))
+
+    def test_incomplete_week_is_rejected(self):
+        summary = week()
+        summary["data"].pop()
+        with self.assertRaises(ValueError):
+            report(summary)
