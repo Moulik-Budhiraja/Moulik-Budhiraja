@@ -9,13 +9,13 @@
 <!--START_SECTION:waka-->
 
 ```txt
-Total Time: 118 hrs 54 mins
+Total Time: 112 hrs 58 mins
 
-Other         35 hrs 25 mins        ███████▒░░░░░░░░░░░░░░░░░   29.79 %
-JavaScript    21 hrs 24 mins        ████▒░░░░░░░░░░░░░░░░░░░░   18.01 %
-TypeScript    15 hrs 57 mins        ███░░░░░░░░░░░░░░░░░░░░░░   13.42 %
-Markdown      15 hrs 11 mins        ███░░░░░░░░░░░░░░░░░░░░░░   12.77 %
-Swift         14 hrs 13 mins        ███░░░░░░░░░░░░░░░░░░░░░░   11.97 %
+Other         29 hrs 53 mins        ██████▒░░░░░░░░░░░░░░░░░░   26.46 %
+JavaScript    22 hrs 28 mins        █████░░░░░░░░░░░░░░░░░░░░   19.89 %
+TypeScript    16 hrs                ███▒░░░░░░░░░░░░░░░░░░░░░   14.18 %
+Markdown      14 hrs 25 mins        ███░░░░░░░░░░░░░░░░░░░░░░   12.77 %
+Python        14 hrs 17 mins        ███░░░░░░░░░░░░░░░░░░░░░░   12.66 %
 ```
 
 <!--END_SECTION:waka-->
